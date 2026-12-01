@@ -272,11 +272,13 @@ def new_report_dir(root, kind: str) -> Path:
 def copy_inputs(report_dir: Path, inputs: Dict[str, Path]) -> Dict[str, dict]:
     """Copy each input into the report folder and record its hash, so the folder
     is enough on its own to re-run and check the result."""
-    (report_dir / "inputs").mkdir(exist_ok=True)
     info = {}
     for name, src in inputs.items():
         src = Path(src)
-        dest = report_dir / "inputs" / f"{name}__{src.name}"
+        # keep the original file name: row refs like "bank.csv:7" use it, and a
+        # replay from the copy has to produce byte-identical output
+        dest = report_dir / "inputs" / name / src.name
+        dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dest)
         info[name] = {
             "original_path": str(src.resolve()),
