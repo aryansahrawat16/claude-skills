@@ -1,0 +1,13 @@
+{
+  "id": "F10_all_noise",
+  "description": "Every category moves a little. Nothing should flag.",
+  "tags": [
+    "noise"
+  ],
+  "settings": {
+    "month": "2026-03"
+  },
+  "expected": {
+    "flags": []
+  }
+}

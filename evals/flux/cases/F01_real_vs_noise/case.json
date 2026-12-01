@@ -1,0 +1,22 @@
+{
+  "id": "F01_real_vs_noise",
+  "description": "Food up $220 (real). Entertainment up 15% but only $6 (noise).",
+  "tags": [
+    "noise"
+  ],
+  "settings": {
+    "month": "2026-03"
+  },
+  "expected": {
+    "flags": [
+      {
+        "category": "Food & Dining",
+        "comparison": "prior_month"
+      },
+      {
+        "category": "Food & Dining",
+        "comparison": "prior_year"
+      }
+    ]
+  }
+}

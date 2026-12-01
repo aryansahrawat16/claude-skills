@@ -1,0 +1,18 @@
+{
+  "id": "F08_category_drops_to_zero",
+  "description": "Tuition paid in February, nothing in March.",
+  "tags": [
+    "decrease"
+  ],
+  "settings": {
+    "month": "2026-03"
+  },
+  "expected": {
+    "flags": [
+      {
+        "category": "Education",
+        "comparison": "prior_month"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "F09_refund_reduces_spend",
+  "description": "A $150 refund (negative amount) brings Shopping down to $50 net.",
+  "tags": [
+    "refund"
+  ],
+  "settings": {
+    "month": "2026-03"
+  },
+  "expected": {
+    "flags": [
+      {
+        "category": "Shopping",
+        "comparison": "prior_month"
+      }
+    ]
+  }
+}

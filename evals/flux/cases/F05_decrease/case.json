@@ -1,0 +1,18 @@
+{
+  "id": "F05_decrease",
+  "description": "Shopping down $450 after a big February.",
+  "tags": [
+    "decrease"
+  ],
+  "settings": {
+    "month": "2026-03"
+  },
+  "expected": {
+    "flags": [
+      {
+        "category": "Shopping",
+        "comparison": "prior_month"
+      }
+    ]
+  }
+}

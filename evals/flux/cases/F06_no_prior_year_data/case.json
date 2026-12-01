@@ -1,0 +1,18 @@
+{
+  "id": "F06_no_prior_year_data",
+  "description": "Ledger only goes back to February, so the prior-year comparison is skipped instead of flagging everything as new.",
+  "tags": [
+    "missing_data"
+  ],
+  "settings": {
+    "month": "2026-03"
+  },
+  "expected": {
+    "flags": [
+      {
+        "category": "Utilities",
+        "comparison": "prior_month"
+      }
+    ]
+  }
+}

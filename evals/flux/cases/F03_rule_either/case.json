@@ -1,0 +1,32 @@
+{
+  "id": "F03_rule_either",
+  "description": "Same as F02 with rule=either: $150 alone is enough, and a $3 / 15% Netflix change flags too.",
+  "tags": [
+    "threshold",
+    "settings"
+  ],
+  "settings": {
+    "month": "2026-03",
+    "rule": "either"
+  },
+  "expected": {
+    "flags": [
+      {
+        "category": "Housing",
+        "comparison": "prior_month"
+      },
+      {
+        "category": "Housing",
+        "comparison": "prior_year"
+      },
+      {
+        "category": "Entertainment",
+        "comparison": "prior_month"
+      },
+      {
+        "category": "Entertainment",
+        "comparison": "prior_year"
+      }
+    ]
+  }
+}

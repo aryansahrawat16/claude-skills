@@ -1,0 +1,14 @@
+{
+  "id": "F07_exactly_at_threshold",
+  "description": "Up exactly $100.00 and exactly 10%. 'Over' means strictly greater, so no flag.",
+  "tags": [
+    "threshold",
+    "edge"
+  ],
+  "settings": {
+    "month": "2026-03"
+  },
+  "expected": {
+    "flags": []
+  }
+}

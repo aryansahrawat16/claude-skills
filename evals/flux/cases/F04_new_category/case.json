@@ -1,0 +1,18 @@
+{
+  "id": "F04_new_category",
+  "description": "Travel from nothing last month; similar to last year.",
+  "tags": [
+    "new"
+  ],
+  "settings": {
+    "month": "2026-03"
+  },
+  "expected": {
+    "flags": [
+      {
+        "category": "Travel",
+        "comparison": "prior_month"
+      }
+    ]
+  }
+}

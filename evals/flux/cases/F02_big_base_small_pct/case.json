@@ -1,0 +1,18 @@
+{
+  "id": "F02_big_base_small_pct",
+  "description": "Rent up $150 but only 5% vs last month (no flag); up 12.5% and $350 vs last year (flag).",
+  "tags": [
+    "threshold"
+  ],
+  "settings": {
+    "month": "2026-03"
+  },
+  "expected": {
+    "flags": [
+      {
+        "category": "Housing",
+        "comparison": "prior_year"
+      }
+    ]
+  }
+}
