@@ -119,9 +119,19 @@ def similarity(a: str, b: str) -> float:
     return round(max(overlap, chars), 4)
 
 
+MONTHS = {
+    "january", "february", "march", "april", "may", "june", "july", "august", "september",
+    "october", "november", "december", "jan", "feb", "mar", "apr", "jun", "jul", "aug",
+    "sep", "sept", "oct", "nov", "dec",
+}
+
+
 def merchant_key(text: str) -> str:
-    """Rough merchant name used to group transactions in flux drivers."""
-    t = tokens(text)
+    """Rough merchant name used to group transactions in flux drivers.
+    Titles in the expense app look like "Rent - November" or "Amazon - desk lamp",
+    so keep the part before " - " and drop month names."""
+    head = str(text).split(" - ")[0]
+    t = [w for w in tokens(head) if w not in MONTHS]
     return " ".join(t[:2]) if t else "(no description)"
 
 
