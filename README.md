@@ -9,19 +9,21 @@ Claude when to use it and what to do, plus whatever scripts it needs.
 
 ## month-end-close
 
-Two parts of a month-end close:
+This skill does two parts of a month-end close.
 
-1. **Bank reconciliation.** Matches a bank statement CSV against the ledger (the CSV my
-   [expense app](https://github.com/aryansahrawat16/expense-management-platform) exports),
-   finds what doesn't match, works out the unexplained difference and proposes adjusting
-   journal entries for a person to approve.
-2. **Flux analysis.** Compares this month's spending by category to last month and the same
-   month last year, flags big changes and lists the transactions behind them. Claude writes a
-   short explanation for each flag using only those transactions.
+Bank reconciliation matches a bank statement CSV against the ledger (the CSV my
+[expense app](https://github.com/aryansahrawat16/expense-management-platform) exports). It
+finds what doesn't match, works out the unexplained difference, and drafts adjusting journal
+entries that a person has to approve.
 
-The main design rule: **Python does every match and every number, Claude never does
-arithmetic.** Claude runs the scripts, reads their output, explains it and asks for approval.
-A checker script rejects any explanation that contains a number the scripts didn't produce.
+Flux analysis compares this month's spending by category to last month and to the same month
+last year. It flags the big changes and lists the transactions behind each one, and Claude
+writes a short explanation for each flag using only those transactions.
+
+One rule drives the design: the Python scripts do all the matching and all the math, and
+Claude never does arithmetic. Claude runs the scripts, reads what they produce, explains it
+and asks for approval. If an explanation contains a number the scripts didn't produce, a
+checker script rejects it.
 
 ### What it handles
 
@@ -179,8 +181,8 @@ If someone edits an input or an output after the run, replay says which one.
 
 ## Evals
 
-35 hand-labeled cases (25 reconciliation, 10 flux). The answers were worked out by hand from
-the scenario, not by running the code. The tricky ones: duplicates on each side, real repeat
+35 hand-labeled cases (25 reconciliation, 10 flux). I worked out each answer by hand from
+the scenario before running the code on it. The tricky ones: duplicates on each side, real repeat
 purchases that aren't duplicates, $0.01 differences, a transposition, three $25 charges on
 the same day, a purchase crossing month-end, a prior-period item clearing, a cutoff error,
 partial refunds, an opening balance that's off, a statement export missing a line, "COFFEE"
@@ -201,7 +203,7 @@ python evals/run_evals.py
 | Flux flag precision | 100% (12/12) |
 | Flux flag recall | 100% (12/12) |
 
-An exception only counts as correct if the side, row **and** kind are right.
+An exception only counts as correct if the side, the row and the kind all match.
 
 The one miss is on purpose. `R07_one_cent_cryptic_names` is a coffee that's a cent off where
 the bank says `SQ *JOES CAFE` and the ledger says `Coffee with Sam`. A person can tell it's
@@ -218,25 +220,29 @@ below 95%, or if `evals/results.json` in the repo is out of date.
 
 ## Design notes
 
-- **Cents, not floats.** Every amount is parsed with `Decimal` into an integer number of
-  cents. With floats, 0.1 + 0.2 isn't 0.3, and a reconciliation would show differences that
-  aren't real.
-- **Matching is greedy on a cost.** Cost = `(1 - description similarity) + 0.1 x days apart`
-  over pairs with the same amount inside the date window. Cheapest pairs are taken first, and
-  row order breaks ties so the output never changes between runs. An optimal assignment
-  (Hungarian algorithm) would only differ in rare collision cases, and greedy is easier to
-  explain to an auditor.
-- **"Unexplained" means no known cause.** Fees, interest, refunds, duplicates, timing and
-  cutoff are explained because the cause is known and there's an entry or it clears next
-  month. Amount mismatches, unrecorded charges and ledger items that never hit the bank stay
-  unexplained until a person looks. Whatever can't be traced to any row points at opening
-  balances or a missing statement line.
-- **Flag on both thresholds by default.** "Over 10%" alone flags a $3 change on Netflix;
-  "over $100" alone flags a 5% rent increase. Both together catches what matters. It's a
-  setting.
-- **Claude explains, the scripts decide.** The model is good at writing a clear sentence
-  about a dinner at The Keg. It's not the thing that should be adding up a ledger, so the
-  checker enforces that.
+Money is stored as integer cents. Every amount goes through `Decimal` first, because with
+floats 0.1 + 0.2 isn't 0.3, and a reconciliation would end up showing differences that
+aren't real.
+
+Matching is greedy. For each pair with the same amount inside the date window, the cost is
+`(1 - description similarity) + 0.1 x days apart`, and the cheapest pairs get taken first.
+Row order breaks ties, so the output is the same every run. An optimal assignment (the
+Hungarian algorithm) would only give a different answer in rare collision cases, and greedy
+is much easier to walk an auditor through.
+
+"Unexplained" means I don't know the cause yet. Fees, interest, refunds, duplicates, timing
+and cutoff items count as explained, since each one either has a proposed entry or clears
+next month. Amount mismatches, unrecorded charges and ledger items that never hit the bank
+stay unexplained until someone looks at them. If part of the difference can't be traced to
+any row, that usually means the opening balances are off or the statement is missing a line.
+
+Flux flags need both thresholds by default. With "over 10%" alone, a $3 change on Netflix
+gets flagged. With "over $100" alone, a 5% rent increase does. Requiring both keeps the list
+to changes someone would actually ask about, and you can switch it to either in the settings.
+
+Claude writes the explanations and the scripts produce the numbers. A model is good at
+describing a birthday dinner at The Keg in one clear sentence. It shouldn't be the thing
+adding up a ledger, which is why `check_explanations.py` exists.
 
 ## Limitations
 
