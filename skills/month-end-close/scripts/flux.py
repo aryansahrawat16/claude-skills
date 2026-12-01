@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import asdict, dataclass, field, fields
 from decimal import Decimal, ROUND_HALF_UP
@@ -49,9 +50,8 @@ class Settings:
         if "abs_threshold" in data:
             data["abs_threshold"] = fmt(to_cents(data["abs_threshold"]))
         s = cls(**data)
-        try:
-            pd.Period(s.month, freq="M")
-        except Exception:
+        # strict on purpose: pandas will happily read "March" as some March
+        if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", str(s.month)):
             raise InputError(f"month must look like 2026-11, got {s.month!r}")
         if s.rule not in ("both", "either"):
             raise InputError("rule must be 'both' or 'either'")
