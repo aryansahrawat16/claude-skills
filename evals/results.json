@@ -1,0 +1,637 @@
+{
+  "metrics": {
+    "reconciliation": {
+      "cases": 25,
+      "exception_precision": 0.9412,
+      "exception_recall": 0.9412,
+      "row_precision_ignoring_kind": 1.0,
+      "row_recall_ignoring_kind": 1.0,
+      "exact_unexplained_difference_pct": 100.0,
+      "exact_unexplained_cases": "25/25",
+      "collision_pairs_correct": "8/8",
+      "tp": 32,
+      "fp": 2,
+      "fn": 2
+    },
+    "flux": {
+      "cases": 10,
+      "flag_precision": 1.0,
+      "flag_recall": 1.0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "reconciliation_cases": [
+    {
+      "id": "R01_clean_match",
+      "description": "Everything matches, some with 1-2 day posting delays.",
+      "tags": [
+        "baseline"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 0,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R02_fee_and_interest",
+      "description": "Bank service charge and interest aren't in the ledger.",
+      "tags": [
+        "fees",
+        "interest"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 2,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R03_ledger_duplicate_entry",
+      "description": "Netflix entered twice in the ledger, charged once.",
+      "tags": [
+        "duplicates"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 1,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R04_bank_duplicate_charge",
+      "description": "Merchant charged the same coffee twice, ledger has it once.",
+      "tags": [
+        "duplicates"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 1,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R05_real_repeat_purchase",
+      "description": "Two identical coffees on the same day, both in bank and ledger. Not duplicates.",
+      "tags": [
+        "duplicates"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 0,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R06_one_cent_difference",
+      "description": "Groceries off by one cent.",
+      "tags": [
+        "one_cent"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 2,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.01",
+      "got_unexplained": "0.01",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R07_one_cent_cryptic_names",
+      "description": "One cent off AND the bank description shares no words with the ledger title. A person sees it's the same coffee; text similarity can't.",
+      "tags": [
+        "one_cent",
+        "hard"
+      ],
+      "tp": 0,
+      "fp": 2,
+      "fn": 2,
+      "rows_tp": 2,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "-0.01",
+      "got_unexplained": "-0.01",
+      "exact_unexplained": true,
+      "missed": [
+        [
+          "bank",
+          2,
+          "amount_mismatch"
+        ],
+        [
+          "ledger",
+          2,
+          "amount_mismatch"
+        ]
+      ],
+      "extra": [
+        [
+          "bank",
+          2,
+          "bank_only"
+        ],
+        [
+          "ledger",
+          2,
+          "ledger_only"
+        ]
+      ]
+    },
+    {
+      "id": "R08_same_amount_same_day",
+      "description": "Three $25.00 charges on the same day, ledger in a different order.",
+      "tags": [
+        "collision"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 0,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": [],
+      "pairs_expected": 3,
+      "pairs_correct": 3
+    },
+    {
+      "id": "R09_collision_one_missing",
+      "description": "Two $25.00 charges the same day, only the Uber is in the ledger.",
+      "tags": [
+        "collision"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 1,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "-25.00",
+      "got_unexplained": "-25.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": [],
+      "pairs_expected": 1,
+      "pairs_correct": 1
+    },
+    {
+      "id": "R10_timing_month_end",
+      "description": "Purchase on Jan 30 hasn't cleared the bank by Jan 31.",
+      "tags": [
+        "month_end",
+        "timing"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 1,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R11_prior_period_item_clears",
+      "description": "February rec. Gas bought Jan 30 (outstanding at Jan close) clears Feb 2. Opening balances reflect it.",
+      "tags": [
+        "month_end"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 0,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R12_cutoff_wrong_period",
+      "description": "Charged Jan 31 but entered in the ledger as Feb 1.",
+      "tags": [
+        "month_end"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 1,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R13_partial_refund_unrecorded",
+      "description": "Partial refund on the bank, not in the ledger.",
+      "tags": [
+        "refund"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 1,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R14_refund_recorded_negative",
+      "description": "Partial refund recorded in the ledger as a negative amount.",
+      "tags": [
+        "refund"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 0,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R15_unrecorded_and_stale",
+      "description": "Spotify never entered; a gas purchase in the ledger never hit this account.",
+      "tags": [
+        "unexplained"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 2,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "49.21",
+      "got_unexplained": "49.21",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R16_opening_balance_mismatch",
+      "description": "All transactions match but book opening is $25 lower than the bank's.",
+      "tags": [
+        "unexplained"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 0,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "25.00",
+      "got_unexplained": "25.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R17_missing_statement_line",
+      "description": "The CSV export dropped the gym charge but the running balance includes it.",
+      "tags": [
+        "unexplained"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 1,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R18_transposition",
+      "description": "Gas keyed as 65.40 in the ledger, bank shows 56.40.",
+      "tags": [
+        "typo"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 2,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "9.00",
+      "got_unexplained": "9.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R19_wider_date_window_setting",
+      "description": "Bank posted 4 days late; the case widens the window to 5 days.",
+      "tags": [
+        "settings"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 0,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R20_triple_same_day",
+      "description": "Three $15 charges same day: two identical Presto loads, ledger has one Presto and the Subway.",
+      "tags": [
+        "collision",
+        "duplicates"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 1,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": [],
+      "pairs_expected": 2,
+      "pairs_correct": 2
+    },
+    {
+      "id": "R21_debit_credit_format",
+      "description": "Bank export with Debit/Credit columns, $ signs, commas and MM/DD/YYYY dates.",
+      "tags": [
+        "format",
+        "interest"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 1,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R22_coffee_is_not_a_fee",
+      "description": "COFFEE contains 'fee'. It must be an unrecorded purchase, not a bank fee.",
+      "tags": [
+        "fees"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 2,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "-4.50",
+      "got_unexplained": "-4.50",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R23_duplicate_near_month_end",
+      "description": "Netflix entered twice on Jan 30 and hasn't cleared: one is timing, one is a duplicate.",
+      "tags": [
+        "duplicates",
+        "month_end"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 2,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "0.00",
+      "got_unexplained": "0.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "R24_month_end_mixed",
+      "description": "A realistic month with most problems at once, running balance included.",
+      "tags": [
+        "mixed"
+      ],
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 10,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "49.30",
+      "got_unexplained": "49.30",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": [],
+      "pairs_expected": 2,
+      "pairs_correct": 2
+    },
+    {
+      "id": "R25_income_not_in_ledger",
+      "description": "Paycheque deposit. The expense ledger doesn't track income, so it's unexplained.",
+      "tags": [
+        "unexplained"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rows_tp": 1,
+      "rows_fp": 0,
+      "rows_fn": 0,
+      "expected_unexplained": "2400.00",
+      "got_unexplained": "2400.00",
+      "exact_unexplained": true,
+      "missed": [],
+      "extra": []
+    }
+  ],
+  "flux_cases": [
+    {
+      "id": "F01_real_vs_noise",
+      "description": "Food up $220 (real). Entertainment up 15% but only $6 (noise).",
+      "tags": [
+        "noise"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "F02_big_base_small_pct",
+      "description": "Rent up $150 but only 5% vs last month (no flag); up 12.5% and $350 vs last year (flag).",
+      "tags": [
+        "threshold"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "F03_rule_either",
+      "description": "Same as F02 with rule=either: $150 alone is enough, and a $3 / 15% Netflix change flags too.",
+      "tags": [
+        "threshold",
+        "settings"
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "F04_new_category",
+      "description": "Travel from nothing last month; similar to last year.",
+      "tags": [
+        "new"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "F05_decrease",
+      "description": "Shopping down $450 after a big February.",
+      "tags": [
+        "decrease"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "F06_no_prior_year_data",
+      "description": "Ledger only goes back to February, so the prior-year comparison is skipped instead of flagging everything as new.",
+      "tags": [
+        "missing_data"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "F07_exactly_at_threshold",
+      "description": "Up exactly $100.00 and exactly 10%. 'Over' means strictly greater, so no flag.",
+      "tags": [
+        "threshold",
+        "edge"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "F08_category_drops_to_zero",
+      "description": "Tuition paid in February, nothing in March.",
+      "tags": [
+        "decrease"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "F09_refund_reduces_spend",
+      "description": "A $150 refund (negative amount) brings Shopping down to $50 net.",
+      "tags": [
+        "refund"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missed": [],
+      "extra": []
+    },
+    {
+      "id": "F10_all_noise",
+      "description": "Every category moves a little. Nothing should flag.",
+      "tags": [
+        "noise"
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "missed": [],
+      "extra": []
+    }
+  ]
+}
