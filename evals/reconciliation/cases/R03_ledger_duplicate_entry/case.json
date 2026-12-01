@@ -1,0 +1,18 @@
+{
+  "id": "R03_ledger_duplicate_entry",
+  "description": "Netflix entered twice in the ledger, charged once.",
+  "tags": [
+    "duplicates"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "ledger",
+        "row": 4,
+        "kind": "duplicate"
+      }
+    ],
+    "unexplained_difference": "0.00"
+  }
+}

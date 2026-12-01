@@ -1,0 +1,12 @@
+{
+  "id": "R05_real_repeat_purchase",
+  "description": "Two identical coffees on the same day, both in bank and ledger. Not duplicates.",
+  "tags": [
+    "duplicates"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [],
+    "unexplained_difference": "0.00"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "R19_wider_date_window_setting",
+  "description": "Bank posted 4 days late; the case widens the window to 5 days.",
+  "tags": [
+    "settings"
+  ],
+  "settings": {
+    "date_window_days": 5
+  },
+  "expected": {
+    "exceptions": [],
+    "unexplained_difference": "0.00"
+  }
+}

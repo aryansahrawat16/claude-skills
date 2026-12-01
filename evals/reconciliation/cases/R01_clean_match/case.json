@@ -1,0 +1,12 @@
+{
+  "id": "R01_clean_match",
+  "description": "Everything matches, some with 1-2 day posting delays.",
+  "tags": [
+    "baseline"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [],
+    "unexplained_difference": "0.00"
+  }
+}

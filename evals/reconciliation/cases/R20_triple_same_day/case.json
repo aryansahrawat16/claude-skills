@@ -1,0 +1,29 @@
+{
+  "id": "R20_triple_same_day",
+  "description": "Three $15 charges same day: two identical Presto loads, ledger has one Presto and the Subway.",
+  "tags": [
+    "collision",
+    "duplicates"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 3,
+        "kind": "duplicate"
+      }
+    ],
+    "unexplained_difference": "0.00",
+    "matches": [
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  }
+}

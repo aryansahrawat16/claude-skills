@@ -1,0 +1,24 @@
+{
+  "id": "R07_one_cent_cryptic_names",
+  "description": "One cent off AND the bank description shares no words with the ledger title. A person sees it's the same coffee; text similarity can't.",
+  "tags": [
+    "one_cent",
+    "hard"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 2,
+        "kind": "amount_mismatch"
+      },
+      {
+        "side": "ledger",
+        "row": 2,
+        "kind": "amount_mismatch"
+      }
+    ],
+    "unexplained_difference": "-0.01"
+  }
+}

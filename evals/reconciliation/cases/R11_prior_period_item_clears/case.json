@@ -1,0 +1,15 @@
+{
+  "id": "R11_prior_period_item_clears",
+  "description": "February rec. Gas bought Jan 30 (outstanding at Jan close) clears Feb 2. Opening balances reflect it.",
+  "tags": [
+    "month_end"
+  ],
+  "settings": {
+    "book_opening_balance": "1000.00",
+    "bank_opening_balance": "1058.00"
+  },
+  "expected": {
+    "exceptions": [],
+    "unexplained_difference": "0.00"
+  }
+}

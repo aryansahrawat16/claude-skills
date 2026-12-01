@@ -1,0 +1,18 @@
+{
+  "id": "R04_bank_duplicate_charge",
+  "description": "Merchant charged the same coffee twice, ledger has it once.",
+  "tags": [
+    "duplicates"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 3,
+        "kind": "duplicate"
+      }
+    ],
+    "unexplained_difference": "0.00"
+  }
+}

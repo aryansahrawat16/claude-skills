@@ -1,0 +1,24 @@
+{
+  "id": "R02_fee_and_interest",
+  "description": "Bank service charge and interest aren't in the ledger.",
+  "tags": [
+    "fees",
+    "interest"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 7,
+        "kind": "bank_only"
+      },
+      {
+        "side": "bank",
+        "row": 8,
+        "kind": "bank_only"
+      }
+    ],
+    "unexplained_difference": "0.00"
+  }
+}

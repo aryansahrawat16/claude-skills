@@ -1,0 +1,23 @@
+{
+  "id": "R06_one_cent_difference",
+  "description": "Groceries off by one cent.",
+  "tags": [
+    "one_cent"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 2,
+        "kind": "amount_mismatch"
+      },
+      {
+        "side": "ledger",
+        "row": 2,
+        "kind": "amount_mismatch"
+      }
+    ],
+    "unexplained_difference": "0.01"
+  }
+}

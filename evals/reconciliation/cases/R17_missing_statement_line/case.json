@@ -1,0 +1,20 @@
+{
+  "id": "R17_missing_statement_line",
+  "description": "The CSV export dropped the gym charge but the running balance includes it.",
+  "tags": [
+    "unexplained"
+  ],
+  "settings": {
+    "book_opening_balance": "2000.00"
+  },
+  "expected": {
+    "exceptions": [
+      {
+        "side": "ledger",
+        "row": 3,
+        "kind": "ledger_only"
+      }
+    ],
+    "unexplained_difference": "0.00"
+  }
+}

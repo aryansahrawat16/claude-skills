@@ -1,0 +1,26 @@
+{
+  "id": "R08_same_amount_same_day",
+  "description": "Three $25.00 charges on the same day, ledger in a different order.",
+  "tags": [
+    "collision"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [],
+    "unexplained_difference": "0.00",
+    "matches": [
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  }
+}

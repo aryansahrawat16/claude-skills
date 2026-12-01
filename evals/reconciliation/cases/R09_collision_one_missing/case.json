@@ -1,0 +1,24 @@
+{
+  "id": "R09_collision_one_missing",
+  "description": "Two $25.00 charges the same day, only the Uber is in the ledger.",
+  "tags": [
+    "collision"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 3,
+        "kind": "bank_only"
+      }
+    ],
+    "unexplained_difference": "-25.00",
+    "matches": [
+      [
+        2,
+        2
+      ]
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "R18_transposition",
+  "description": "Gas keyed as 65.40 in the ledger, bank shows 56.40.",
+  "tags": [
+    "typo"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 2,
+        "kind": "amount_mismatch"
+      },
+      {
+        "side": "ledger",
+        "row": 2,
+        "kind": "amount_mismatch"
+      }
+    ],
+    "unexplained_difference": "9.00"
+  }
+}

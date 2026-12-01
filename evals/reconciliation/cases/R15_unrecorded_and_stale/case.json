@@ -1,0 +1,23 @@
+{
+  "id": "R15_unrecorded_and_stale",
+  "description": "Spotify never entered; a gas purchase in the ledger never hit this account.",
+  "tags": [
+    "unexplained"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 3,
+        "kind": "bank_only"
+      },
+      {
+        "side": "ledger",
+        "row": 3,
+        "kind": "ledger_only"
+      }
+    ],
+    "unexplained_difference": "49.21"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "R24_month_end_mixed",
+  "description": "A realistic month with most problems at once, running balance included.",
+  "tags": [
+    "mixed"
+  ],
+  "settings": {
+    "book_opening_balance": "2500.00"
+  },
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 8,
+        "kind": "duplicate"
+      },
+      {
+        "side": "bank",
+        "row": 9,
+        "kind": "amount_mismatch"
+      },
+      {
+        "side": "bank",
+        "row": 11,
+        "kind": "bank_only"
+      },
+      {
+        "side": "bank",
+        "row": 12,
+        "kind": "bank_only"
+      },
+      {
+        "side": "bank",
+        "row": 13,
+        "kind": "bank_only"
+      },
+      {
+        "side": "bank",
+        "row": 14,
+        "kind": "bank_only"
+      },
+      {
+        "side": "ledger",
+        "row": 7,
+        "kind": "duplicate"
+      },
+      {
+        "side": "ledger",
+        "row": 9,
+        "kind": "amount_mismatch"
+      },
+      {
+        "side": "ledger",
+        "row": 11,
+        "kind": "ledger_only"
+      },
+      {
+        "side": "ledger",
+        "row": 12,
+        "kind": "ledger_only"
+      }
+    ],
+    "unexplained_difference": "49.30",
+    "matches": [
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        4
+      ]
+    ]
+  }
+}

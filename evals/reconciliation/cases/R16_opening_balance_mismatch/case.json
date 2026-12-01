@@ -1,0 +1,14 @@
+{
+  "id": "R16_opening_balance_mismatch",
+  "description": "All transactions match but book opening is $25 lower than the bank's.",
+  "tags": [
+    "unexplained"
+  ],
+  "settings": {
+    "book_opening_balance": "1000.00"
+  },
+  "expected": {
+    "exceptions": [],
+    "unexplained_difference": "25.00"
+  }
+}

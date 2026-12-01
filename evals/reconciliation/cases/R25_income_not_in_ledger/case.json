@@ -1,0 +1,18 @@
+{
+  "id": "R25_income_not_in_ledger",
+  "description": "Paycheque deposit. The expense ledger doesn't track income, so it's unexplained.",
+  "tags": [
+    "unexplained"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 3,
+        "kind": "bank_only"
+      }
+    ],
+    "unexplained_difference": "2400.00"
+  }
+}

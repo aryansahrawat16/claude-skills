@@ -1,0 +1,24 @@
+{
+  "id": "R23_duplicate_near_month_end",
+  "description": "Netflix entered twice on Jan 30 and hasn't cleared: one is timing, one is a duplicate.",
+  "tags": [
+    "duplicates",
+    "month_end"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "ledger",
+        "row": 3,
+        "kind": "ledger_only"
+      },
+      {
+        "side": "ledger",
+        "row": 4,
+        "kind": "duplicate"
+      }
+    ],
+    "unexplained_difference": "0.00"
+  }
+}

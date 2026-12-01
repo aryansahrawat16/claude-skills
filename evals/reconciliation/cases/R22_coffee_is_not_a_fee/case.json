@@ -1,0 +1,23 @@
+{
+  "id": "R22_coffee_is_not_a_fee",
+  "description": "COFFEE contains 'fee'. It must be an unrecorded purchase, not a bank fee.",
+  "tags": [
+    "fees"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 2,
+        "kind": "bank_only"
+      },
+      {
+        "side": "bank",
+        "row": 4,
+        "kind": "bank_only"
+      }
+    ],
+    "unexplained_difference": "-4.50"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "R10_timing_month_end",
+  "description": "Purchase on Jan 30 hasn't cleared the bank by Jan 31.",
+  "tags": [
+    "month_end",
+    "timing"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "ledger",
+        "row": 4,
+        "kind": "ledger_only"
+      }
+    ],
+    "unexplained_difference": "0.00"
+  }
+}

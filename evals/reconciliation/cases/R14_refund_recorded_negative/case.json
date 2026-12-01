@@ -1,0 +1,12 @@
+{
+  "id": "R14_refund_recorded_negative",
+  "description": "Partial refund recorded in the ledger as a negative amount.",
+  "tags": [
+    "refund"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [],
+    "unexplained_difference": "0.00"
+  }
+}

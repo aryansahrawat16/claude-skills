@@ -1,0 +1,18 @@
+{
+  "id": "R12_cutoff_wrong_period",
+  "description": "Charged Jan 31 but entered in the ledger as Feb 1.",
+  "tags": [
+    "month_end"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "ledger",
+        "row": 3,
+        "kind": "cutoff"
+      }
+    ],
+    "unexplained_difference": "0.00"
+  }
+}

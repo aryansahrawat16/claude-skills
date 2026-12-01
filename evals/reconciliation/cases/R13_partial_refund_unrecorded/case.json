@@ -1,0 +1,18 @@
+{
+  "id": "R13_partial_refund_unrecorded",
+  "description": "Partial refund on the bank, not in the ledger.",
+  "tags": [
+    "refund"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 3,
+        "kind": "bank_only"
+      }
+    ],
+    "unexplained_difference": "0.00"
+  }
+}

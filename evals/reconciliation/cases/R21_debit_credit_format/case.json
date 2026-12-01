@@ -1,0 +1,19 @@
+{
+  "id": "R21_debit_credit_format",
+  "description": "Bank export with Debit/Credit columns, $ signs, commas and MM/DD/YYYY dates.",
+  "tags": [
+    "format",
+    "interest"
+  ],
+  "settings": {},
+  "expected": {
+    "exceptions": [
+      {
+        "side": "bank",
+        "row": 4,
+        "kind": "bank_only"
+      }
+    ],
+    "unexplained_difference": "0.00"
+  }
+}
