@@ -81,6 +81,13 @@ def _has_keyword(text: str, words: List[str]) -> bool:
     return any(re.search(r"\b" + re.escape(w.lower()) + r"\b", text.lower()) for w in words)
 
 
+def is_transposition(a: int, b: int) -> bool:
+    """65.40 keyed as 56.40: same digits, and the difference divides by 9.
+    Old accountant's trick for spotting typos."""
+    da, db = str(abs(a)), str(abs(b))
+    return a != b and len(da) == len(db) and sorted(da) == sorted(db) and (a - b) % 9 == 0
+
+
 def _greedy(cand: pd.DataFrame, sort_cols: List[str], ascending: List[bool]):
     used_b, used_l, picked = set(), set(), []
     for r in cand.sort_values(sort_cols, ascending=ascending, kind="mergesort").itertuples(index=False):
@@ -181,12 +188,13 @@ def reconcile(bank: pd.DataFrame, ledger: pd.DataFrame, s: Settings) -> dict:
     lb = bank[~bank["bi"].isin(matched_b)]
     ll = ledger[~ledger["li"].isin(matched_l)]
     near_pairs = []
-    if tol > 0 and len(lb) and len(ll):
+    if len(lb) and len(ll):
         x = lb[["bi", "ts", "description", "cents"]].assign(_k=1).merge(
             ll[["li", "ts", "description", "cents"]].assign(_k=1), on="_k", suffixes=("_b", "_l"))
         x["diff"] = (x["cents_b"] - x["cents_l"]).abs()
         x["gap"] = (x["ts_b"] - x["ts_l"]).dt.days.abs()
-        x = x[(x["diff"] > 0) & (x["diff"] <= tol) & (x["gap"] <= s.date_window_days)
+        x["transposed"] = [is_transposition(a, b) for a, b in zip(x["cents_b"], x["cents_l"])]
+        x = x[(x["diff"] > 0) & ((x["diff"] <= tol) | x["transposed"]) & (x["gap"] <= s.date_window_days)
               & ((x["cents_b"] > 0) == (x["cents_l"] > 0))].copy()
         if len(x):
             x["sim"] = [similarity(a, b) for a, b in zip(x["description_b"], x["description_l"])]
@@ -225,6 +233,8 @@ def reconcile(bank: pd.DataFrame, ledger: pd.DataFrame, s: Settings) -> dict:
         je = (jes.add(jes.expense(l["category"]), acct["cash"], delta, memo, f"{ref(b)} / {ref(l)}") if delta > 0
               else jes.add(acct["cash"], jes.expense(l["category"]), delta, memo, f"{ref(b)} / {ref(l)}"))
         reason = f"same transaction but amounts differ by {fmt_money(abs(delta))}"
+        if is_transposition(int(b["cents"]), int(l["cents"])):
+            reason += " (looks like two digits were swapped)"
         add_exc("bank", b, "amount_mismatch", "amount differs", False, reason, ref(l), je)
         add_exc("ledger", l, "amount_mismatch", "amount differs", False, reason, ref(b), je)
 
@@ -386,7 +396,8 @@ def reconcile(bank: pd.DataFrame, ledger: pd.DataFrame, s: Settings) -> dict:
             "unexplained_not_traced_to_any_row": fmt(unexplained - traced),
             "prior_period_items_cleared_this_month": fmt(cleared_prior),
         },
-        "reconciled": unexplained == 0,
+        # zero difference isn't enough if open items happen to cancel out
+        "reconciled": unexplained == 0 and not any(not e["explained"] for e in exceptions),
         "warnings": warnings,
     }
     for m in matches:
@@ -415,7 +426,12 @@ def render_markdown(result: dict) -> str:
     m = fmt_money
     c = lambda k: m(to_cents(b[k]))  # noqa: E731
     out = [f"# Bank reconciliation {s['period']['start']} to {s['period']['end']}", ""]
-    status = "RECONCILED" if s["reconciled"] else f"NOT RECONCILED: unexplained difference {c('unexplained_difference')}"
+    if s["reconciled"]:
+        status = "RECONCILED"
+    elif to_cents(b["unexplained_difference"]) == 0:
+        status = "NOT RECONCILED: difference is zero but some items still need investigation"
+    else:
+        status = f"NOT RECONCILED: unexplained difference {c('unexplained_difference')}"
     out += [f"**Status: {status}**", ""]
     out += ["| | |", "|---|---:|",
             f"| Balance per bank | {c('bank_ending')} |",
