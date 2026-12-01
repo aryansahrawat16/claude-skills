@@ -214,8 +214,8 @@ only" instead of one amount mismatch. I left it in so the eval isn't tuned to 10
 Flux scoring 100% is a weaker claim than it looks: I wrote those 10 cases knowing how the
 thresholds work. Real exports would be a better test.
 
-CI (`.github/workflows/ci.yml`) runs the tests and evals on every push on Python 3.9 and
-3.12. It fails if precision or recall drops below 90%, if the exact-difference rate drops
+CI (`.github/workflows/ci.yml`) runs the tests and evals on every push on Python 3.10 and
+3.13. It fails if precision or recall drops below 90%, if the exact-difference rate drops
 below 95%, or if `evals/results.json` in the repo is out of date.
 
 ## Design notes
