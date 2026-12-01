@@ -1,0 +1,44 @@
+name: tests and evals
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Evals
+        # fails the build if quality drops below these floors
+        run: python evals/run_evals.py --min-precision 0.9 --min-recall 0.9 --min-exact 95
+
+      - name: Committed eval results are up to date
+        run: |
+          git diff --exit-code evals/results.json || {
+            echo "evals/results.json is stale. Run python evals/run_evals.py and commit it.";
+            exit 1;
+          }
+
+      - name: Upload eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results-py${{ matrix.python-version }}
+          path: evals/results.json
