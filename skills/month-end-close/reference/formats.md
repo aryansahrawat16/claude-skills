@@ -53,17 +53,21 @@ line 1. That's the same row number you see when you open the file in Excel.
 
 ## How matching works
 
-1. **Exact pass.** Candidates are bank/ledger pairs with the *same amount in cents* and dates
-   within `date_window_days`. Each gets a cost `(1 - description similarity) + day_cost * days apart`.
-   Cheapest pairs are taken first, each row used once. Same-amount, same-day collisions are
-   decided by the description, and ties after that by row order, so runs are deterministic.
-2. **Near pass.** Leftover pairs whose amounts differ by up to `near_match_tolerance` with
-   similar descriptions are reported as `amount_mismatch` (a $0.01 typo, a transposed digit).
-3. **Classify leftovers.**
-   - bank side: duplicate charge, bank fee, interest, refund (linked to the original purchase),
-     or unrecorded (needs investigation)
-   - ledger side: duplicate entry, timing (near period end), or not in bank (needs investigation)
-   - matched pairs where the ledger dated it after period end: cutoff
+Matching runs in three passes.
+
+1. The exact pass looks at bank/ledger pairs with the same amount in cents and dates within
+   `date_window_days`. Each pair gets a cost of `(1 - description similarity) + day_cost * days apart`,
+   and the cheapest pairs are taken first, using each row once. When several charges have the
+   same amount on the same day, the description decides, and row order breaks any tie after
+   that, so two runs always give the same answer.
+2. The near pass pairs up leftovers with similar descriptions whose amounts are within
+   `near_match_tolerance`, or whose digits are swapped (65.40 vs 56.40, which can be well over
+   the tolerance). These come out as `amount_mismatch`.
+3. Whatever is left gets a label. On the bank side that's a duplicate charge, bank fee,
+   interest, refund (linked to the purchase it refunds) or unrecorded, which needs
+   investigation. On the ledger side it's a duplicate entry, timing (close to period end) or
+   not in bank, which also needs investigation. A matched pair where the ledger dated the
+   entry after period end is a cutoff item.
 
 Ledger rows just outside the period can still match, which is how items crossing month-end
 pair up. Only in-period ledger rows count toward the book balance.

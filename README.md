@@ -20,10 +20,9 @@ Flux analysis compares this month's spending by category to last month and to th
 last year. It flags the big changes and lists the transactions behind each one, and Claude
 writes a short explanation for each flag using only those transactions.
 
-One rule drives the design: the Python scripts do all the matching and all the math, and
-Claude never does arithmetic. Claude runs the scripts, reads what they produce, explains it
-and asks for approval. If an explanation contains a number the scripts didn't produce, a
-checker script rejects it.
+The Python scripts do all the matching and all the math. Claude never does arithmetic: it
+runs the scripts, reads what they produce, explains it and asks for approval. If one of its
+explanations contains a number the scripts didn't produce, a checker script rejects it.
 
 ### What it handles
 
@@ -135,9 +134,9 @@ Proposed entries (not posted, waiting for approval):
 | JE-005 | 1000 Cash - Operating | 16.99 | | reverse duplicate entry ledger.csv:30 |
 | | Expense - Entertainment | | 16.99 | |
 
-The $49.30 is Esso ($61.20, recorded but never hit this account) minus Spotify ($11.99,
-charged but never entered) plus the $0.09 Loblaws typo. Each of those has a row reference,
-so a person knows exactly what to chase.
+The $49.30 is the Esso gas ($61.20, entered in the ledger but never charged to this
+account) minus Spotify ($11.99, charged but never entered) plus the $0.09 Loblaws typo. Each
+one has a row reference, so whoever does the close knows which lines to go look at.
 
 ### Flux (November 2026)
 
@@ -181,13 +180,17 @@ If someone edits an input or an output after the run, replay says which one.
 
 ## Evals
 
-35 hand-labeled cases (25 reconciliation, 10 flux). I worked out each answer by hand from
-the scenario before running the code on it. The tricky ones: duplicates on each side, real repeat
-purchases that aren't duplicates, $0.01 differences, a transposition, three $25 charges on
-the same day, a purchase crossing month-end, a prior-period item clearing, a cutoff error,
-partial refunds, an opening balance that's off, a statement export missing a line, "COFFEE"
-containing the word "fee", a real variance next to noise, a change of exactly 10% / $100,
-and a comparison month with no data.
+There are 35 hand-labeled cases, 25 for reconciliation and 10 for flux. I worked out each
+answer by hand from the scenario before running the code on it.
+
+Most of them are the cases that trip reconciliations up in practice. There are duplicates on
+both sides, plus real repeat purchases that only look like duplicates. There are $0.01
+differences, a transposition, and three $25 charges on the same day. Some cases cross
+month-end: a purchase that hasn't cleared, a prior-period item clearing, a cutoff error.
+Others cover partial refunds, an opening balance that's off, a statement export missing a
+line, and a bank line for "COFFEE", which contains the word "fee". For flux, there's a real
+variance sitting next to noise, a change of exactly 10% and $100, and a comparison month
+with no data at all.
 
 ```bash
 python evals/run_evals.py
